@@ -338,7 +338,7 @@ function sendCommand(cmd) {
     var value = 0
     if (cmd == "setTarget" || cmd == "setTargetSelector") {
         value = parseInt(document.getElementById(cmd == "setTarget" ? "temp" : "selectorTemp").value)
-        value = getProperValue(value, unit ? 20 : 68, unit ? 40 : 104)
+        value = getProperValue(value, unit ? 5 : 41, unit ? 40 : 104)
         document.getElementById("sliderTempVal").innerHTML = value.toString()
         document.getElementById("selectorTemp").value = value.toString()
         document.getElementById("selectorTemp").setAttribute("value", value.toString())
