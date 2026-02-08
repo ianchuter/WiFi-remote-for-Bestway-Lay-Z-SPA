@@ -59,20 +59,21 @@ void BWC::on_scroll_text()
 void BWC::setup(void){
     if(cio != nullptr) delete cio;
     if(dsp != nullptr) delete dsp;
-    Models ciomodel;
-    Models dspmodel;
+    Models ciomodel = M54173;  // Default to 4-wire 54173
+    Models dspmodel = M54173;  // Default to 4-wire 54173
     std::optional<Power> power_levels = {};
-    
+
     if(!_loadHardware(ciomodel, dspmodel, pins, power_levels)){
-        pins[0] = D1;
-        pins[1] = D2;
-        pins[2] = D3;
-        pins[3] = D4;
-        pins[4] = D5;
-        pins[5] = D6;
-        pins[6] = D7;
-        pins[7] = D8;
-        
+        // Default pin configuration for 54173
+        pins[0] = D2;  // CIO data/td/rx
+        pins[1] = D5;  // CIO clk/tx
+        pins[2] = D0;  // CIO cs/ld (unused)
+        pins[3] = D4;  // DSP data/td/tx
+        pins[4] = D3;  // DSP clk/rx
+        pins[5] = D0;  // DSP cs/ld (unused)
+        pins[6] = D0;  // DSP audio (unused)
+        pins[7] = D0;  // Temp sensor (unused)
+
     }
     // Serial.printf("Cio loaded: %d, dsp model: %d\n", ciomodel, dspmodel);
     for(int i = 0; i < 8; i++)

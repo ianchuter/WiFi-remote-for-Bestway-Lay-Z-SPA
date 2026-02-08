@@ -174,7 +174,7 @@ void setupHA()
     #endif
     int maxtemp, mintemp;
     maxtemp = 104;
-    mintemp = 68;
+    mintemp = 41; // Changed from 68 (5°C = 41°F)
     DynamicJsonDocument devicedoc(512);
     devicedoc[_dev][_conf_url] = F("http://") + WiFi.localIP().toString();
     devicedoc[(_dev)][(_connections)].add(serialized("[\"mac\",\"" + WiFi.macAddress()+"\"]" ));

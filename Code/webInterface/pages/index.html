@@ -61,7 +61,7 @@
     <tr>
       <td><span data-i18n="control_temp">Temperature</span></td>
       <td>
-        <input type="range" id="temp" min="20" max="40" step="1" value="20" onmouseup="sendCommand('setTarget')"
+        <input type="range" id="temp" min="5" max="40" step="1" value="20" onmouseup="sendCommand('setTarget')"
           ontouchend="sendCommand('setTarget')">
       </td>
       <td style="width:10%; text-align:right" id="sliderTempVal">n/a</td>
@@ -109,7 +109,7 @@
         <div class="selector">
           <button onclick="increaseNumber('selectorTemp'); sendCommand('setTargetSelector')"
             class="selectorbutton selectortop">ᐱ</button>
-          <input style="display:none" type="number" id="selectorTemp" min="20" max="40" step="1" value="20"
+          <input style="display:none" type="number" id="selectorTemp" min="5" max="40" step="1" value="20"
             class="selectorvalue" onchange="sendCommand('setTargetSelector')">
           <div class="wrapper">
             <span class="numDisplay"></span>

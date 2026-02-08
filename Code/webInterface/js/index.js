@@ -221,7 +221,7 @@ function handlemsg(e) {
 
         // set control values (once)
         if (initControlValues) {
-            var minTemp = msgobj.UNT ? 20 : 68
+            var minTemp = msgobj.UNT ? 5 : 41
             var maxTemp = msgobj.UNT ? 40 : 104
             var minAmb = msgobj.UNT ? -40 : -40
             var maxAmb = msgobj.UNT ? 60 : 140

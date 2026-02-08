@@ -302,7 +302,7 @@ void CIO_4W::antifreeze()
     int tempC = cio_states.temperature;
     int targetC;
     if(!cio_states.unit) tempC = F2C(tempC);
-    if(tempC < 10)
+    if(tempC < 6) //changed to 5C heater on
     {
         if(!cio_states.pump)
         {
@@ -314,7 +314,7 @@ void CIO_4W::antifreeze()
             _currentStateIndex = getJumptable(_currentStateIndex, HEATTOGGLE);
             togglestates();
         } 
-        targetC = 10;
+        targetC = 6;
         Serial.println(F("antifrz active"));
         if(cio_states.unit) cio_states.target = targetC;
         else cio_states.target = C2F(targetC);
