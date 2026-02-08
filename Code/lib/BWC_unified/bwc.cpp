@@ -1012,15 +1012,15 @@ void BWC::getJSONStates(String &rtn) {
     doc[F("GOD")] = (uint8_t)cio->cio_states.godmode;
     doc[F("TGT")] = cio->cio_states.target;
     doc[F("TMP")] = cio->cio_states.temperature;
-    doc[F("VTMC")] = _virtual_temp;
-    doc[F("VTMF")] = C2F(_virtual_temp);
+    doc[F("VTMC")] = round(_virtual_temp * 10) / 10;  // Round to 0.1°C
+    doc[F("VTMF")] = round(C2F(_virtual_temp) * 10) / 10;  // Round to 0.1°F
     doc[F("AMBC")] = _ambient_temp;
     doc[F("AMBF")] = round(C2F(_ambient_temp));
     if(cio->cio_states.unit)
     {
         //celsius
         doc[F("AMB")] = _ambient_temp;
-        doc[F("VTM")] = _virtual_temp;
+        doc[F("VTM")] = round(_virtual_temp * 10) / 10;
         doc[F("TGTC")] = cio->cio_states.target;
         doc[F("TMPC")] = cio->cio_states.temperature;
         doc[F("TGTF")] = round(C2F((float)cio->cio_states.target));
