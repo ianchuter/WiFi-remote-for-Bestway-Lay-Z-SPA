@@ -1,1 +1,1 @@
-#define FW_VERSION "2026-02-08-IC2"
+#define FW_VERSION "2026-02-08-IC3"

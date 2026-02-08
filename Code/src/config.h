@@ -17,7 +17,7 @@
 #define WM_AP_NAME_F String(F("Lay-Z-Spa-"))+String(ESP.getChipId())
 #define WM_AP_PASSWORD_F F("layzspam0dule")
 // MQTT defaults
-#define MQTT_HOST_F F("192.168.1.80")
+#define MQTT_HOST_F F("homeassistant.local")
 #define MQTT_USER_F F("layzspa")
 #define MQTT_PASSWORD_F F("layzspaesppassword")
 #define MQTT_PORT 1883
