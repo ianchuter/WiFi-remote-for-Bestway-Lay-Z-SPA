@@ -1788,9 +1788,9 @@ void startMqtt()
         // setup MQTT broker information as defined earlier
         mqttClient->setServer(mqtt_info->mqttHost.c_str(), mqtt_info->mqttPort);
         // set buffer for larger messages, new to library 2.8.0
-        // if (mqttClient->setBufferSize(1536))
+         if (mqttClient->setBufferSize(512))
         {
-            // Serial.println(F("MQTT > Buffer size successfully increased"));
+             Serial.println(F("MQTT > Buffer size successfully increased"));
         }
         mqttClient->setKeepAlive(60);
         mqttClient->setSocketTimeout(30);
