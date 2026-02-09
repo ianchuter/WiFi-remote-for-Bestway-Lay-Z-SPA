@@ -264,46 +264,53 @@ void getOtherInfo(String &rtn)
 void sendMQTT()
 {
     HeapSelectIram ephemeral;
-    // Serial.printf("IRamheap %d\n", ESP.getFreeHeap());
     String json;
     json.reserve(320);
-
-    // send states
-    bwc->getJSONStates(json);
-    if (mqttClient->publish((String(mqtt_info->mqttBaseTopic) + F("/message")).c_str(), String(json).c_str(), true))
-    {
-        BWC_LOG_P(PSTR("MQTT > message published\n"),0);
+    
+    static uint8_t mqtt_topic_index = 0;  // Rotate through topics
+    
+    switch(mqtt_topic_index) {
+        case 0:  // send states
+            bwc->getJSONStates(json);
+            if (mqttClient->publish((String(mqtt_info->mqttBaseTopic) + F("/message")).c_str(), String(json).c_str(), true))
+            {
+                BWC_LOG_P(PSTR("MQTT > message published\n"),0);
+            }
+            else
+            {
+                BWC_LOG_P(PSTR("MQTT > message not published\n"),0);
+            }
+            break;
+            
+        case 1:  // send times
+            bwc->getJSONTimes(json);
+            if (mqttClient->publish((String(mqtt_info->mqttBaseTopic) + F("/times")).c_str(), String(json).c_str(), true))
+            {
+                BWC_LOG_P(PSTR("MQTT > times published\n"),0);
+            }
+            else
+            {
+                BWC_LOG_P(PSTR("MQTT > times not published\n"),0);
+            }
+            break;
+            
+        case 2:  // send other info
+            getOtherInfo(json);
+            if (mqttClient->publish((String(mqtt_info->mqttBaseTopic) + F("/other")).c_str(), String(json).c_str(), true))
+            {
+                BWC_LOG_P(PSTR("MQTT > other published\n"),0);
+            }
+            else
+            {
+                BWC_LOG_P(PSTR("MQTT > other not published\n"),0);
+            }
+            break;
     }
-    else
-    {
-        BWC_LOG_P(PSTR("MQTT > message not published\n"),0);
-    }
-
-    // send times
-    json.clear();
-    bwc->getJSONTimes(json);
-    if (mqttClient->publish((String(mqtt_info->mqttBaseTopic) + F("/times")).c_str(), String(json).c_str(), true))
-    {
-        BWC_LOG_P(PSTR("MQTT > times published\n"),0);
-    }
-    else
-    {
-        BWC_LOG_P(PSTR("MQTT > times not published\n"),0);
-    }
-
-    //send other info
-    json.clear();
-    getOtherInfo(json);
-    if (mqttClient->publish((String(mqtt_info->mqttBaseTopic) + F("/other")).c_str(), String(json).c_str(), true))
-    {
-        BWC_LOG_P(PSTR("MQTT > other published\n"),0);
-    }
-    else
-    {
-        BWC_LOG_P(PSTR("MQTT > other not published\n"),0);
-    }
+    
+    mqtt_topic_index = (mqtt_topic_index + 1) % 3;  // Rotate 0->1->2->0
     BWC_YIELD;
 }
+
 
 void sendMQTTConfig()
 {
@@ -1793,7 +1800,7 @@ void startMqtt()
              Serial.println(F("MQTT > Buffer size successfully increased"));
         }
         mqttClient->setKeepAlive(60);
-        mqttClient->setSocketTimeout(30);
+        mqttClient->setSocketTimeout(1); //reduced timeout to 1s so we fail fast
         // set callback details
         // this function is called automatically whenever a message arrives on a subscribed topic.
         mqttClient->setCallback(mqttCallback);
